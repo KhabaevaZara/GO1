@@ -28,7 +28,7 @@ func calculateExpression(expression string) (string, error) {
 			return "" , err
 		}
 
-		return  fmt.Sprintf("%v" , result)
+		return  fmt.Sprintf("%v" , result), err
 	
 }
 
