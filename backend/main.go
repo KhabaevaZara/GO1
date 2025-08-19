@@ -24,6 +24,12 @@ func calculateExpression(expression string) (string, error) {
 		return "", err. //Не валидное выражение 
 	}
 	result err := expr.Evaluate(nil)
+		if err != nil{
+			return "" , err
+		}
+
+		return  fmt.Sprintf("%v" , result)
+	
 }
 
 func main() {
