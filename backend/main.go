@@ -21,8 +21,9 @@ var calculation = []Calculation{}
 func calculateExpression(expression string) (string, error) {
 	expr, err := govaluate.NewEvaluableExpression() //Слздаем выражения
 	if err != nil {
-		return "", err
+		return "", err. //Не валидное выражение 
 	}
+	result err := expr.Evaluate(nil)
 }
 
 func main() {
