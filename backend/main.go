@@ -1,6 +1,10 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/Knetic/govaluate"
+)
 
 type Calculation struct {
 	ID         string `json:"id"`
@@ -13,6 +17,13 @@ type CalculationRequest struct {
 }
 
 var calculation = []Calculation{}
+
+func calculateExpression(expression string) (string, error) {
+	expr, err := govaluate.NewEvaluableExpression() //Слздаем выражения
+	if err != nil {
+		return "", err
+	}
+}
 
 func main() {
 	fmt.Println("Hello calculator")
