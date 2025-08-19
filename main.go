@@ -56,6 +56,9 @@ func postCalculation(c echo.Context) error {
 		Expression: req.Expression,
 		Result: result,
 	}
+
+	calculation =  append(calculation, calc)
+	return c.JSON(http.StatusCreated , calc)
 }
 
 func main() {
