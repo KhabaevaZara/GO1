@@ -35,6 +35,7 @@ func calculateExpression(expression string) (string, error) {
 
 }
 
+// Од
 func getCalculation(c echo.Context) error {
 	return c.JSON(http.StatusOK, calculation)
 }
