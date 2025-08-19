@@ -68,6 +68,6 @@ func main() {
 	e.Use(middleware.Logger())
 
 	e.GET("/calculations", getCalculation)
-
+	e.POST("/calculations", postCalculation)
 	e.Start("localhost:8080")
 }
