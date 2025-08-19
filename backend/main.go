@@ -12,6 +12,7 @@ type Calculation struct {
 	Result     string `json:"result"`
 }
 
+// Запрос на вычисление
 type CalculationRequest struct {
 	Expression string `json:"expression"`
 }
