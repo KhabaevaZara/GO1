@@ -39,6 +39,13 @@ func getCalculation(c echo.Context) error {
 	return c.JSON(http.StatusOK, calculation)
 }
 
+func postCalculation(c echo.Context) error {
+	var req CalculationRequest
+	err := c.Bind(&req); err != nil {
+		return  c.JSON(http.StatusBadRequest , map[string]string)
+	}
+}
+
 func main() {
 	e := echo.New()
 
