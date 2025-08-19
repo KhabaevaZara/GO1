@@ -2,10 +2,12 @@ package main
 
 import (
 	"fmt"
+	"net/http"
+
 	"github.com/Knetic/govaluate"
+	"github.com/google/uuid"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
-	"net/http"
 )
 
 type Calculation struct {
@@ -42,8 +44,17 @@ func getCalculation(c echo.Context) error {
 func postCalculation(c echo.Context) error {
 	var req CalculationRequest
 	err := c.Bind(&req); err != nil {
-		return  c.JSON(http.StatusBadRequest , map[string]string{"error": "Invalid request"})
+		return  c.JSON(http.StatusBadRequest, map[string]string{"error": "Invalid request"})
+	}
+	result , err := calculateExpression((req.Expression))
+	if err != nil {
+		return  c.JSON(http.StatusBadRequest , map[string]string{"error": "Invalid expression"})
+	}
 
+	calc := Calculation{
+		ID :  uuid.NewString(),
+		Expression: req.Expression,
+		Result: result,
 	}
 }
 
