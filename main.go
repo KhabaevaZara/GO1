@@ -43,22 +43,24 @@ func getCalculation(c echo.Context) error {
 
 func postCalculation(c echo.Context) error {
 	var req CalculationRequest
-	err := c.Bind(&req); err != nil {
-		return  c.JSON(http.StatusBadRequest, map[string]string{"error": "Invalid request"})
-	}
-	result , err := calculateExpression((req.Expression))
+	err := c.Bind(&req)
 	if err != nil {
-		return  c.JSON(http.StatusBadRequest , map[string]string{"error": "Invalid expression"})
+		return c.JSON(http.StatusBadRequest, map[string]string{"error": "Invalid request"})
+	}
+
+	result, err := calculateExpression(req.Expression)
+	if err != nil {
+		return c.JSON(http.StatusBadRequest, map[string]string{"error": "Invalid expression"})
 	}
 
 	calc := Calculation{
-		ID :  uuid.NewString(),
+		ID:         uuid.NewString(),
 		Expression: req.Expression,
-		Result: result,
+		Result:     result,
 	}
 
-	calculation =  append(calculation, calc)
-	return c.JSON(http.StatusCreated , calc)
+	calculation = append(calculation, calc)
+	return c.JSON(http.StatusCreated, calc)
 }
 
 func main() {
